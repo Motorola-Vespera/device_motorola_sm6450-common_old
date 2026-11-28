@@ -244,7 +244,7 @@
                 "0",
                 "25"
             ],
-            "DefaultIndex": 1,
+            "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
@@ -256,7 +256,7 @@
                 "0",
                 "35"
             ],
-            "DefaultIndex": 1,
+            "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
@@ -268,7 +268,7 @@
                 "0",
                 "35"
             ],
-            "DefaultIndex": 1,
+            "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
@@ -801,7 +801,7 @@
         {
             "PowerHint": "INTERACTIVE",
             "Node": "WaltPolicy0UpRateLimit",
-            "Value": "500",
+            "Value": "0",
             "Duration": 0
         },
         {
@@ -813,7 +813,7 @@
         {
             "PowerHint": "INTERACTIVE",
             "Node": "WaltPolicy4UpRateLimit",
-            "Value": "500",
+            "Value": "0",
             "Duration": 0
         },
         {
@@ -891,7 +891,7 @@
         {
             "PowerHint": "INTERACTION",
             "Node": "UclampTAMin",
-            "Value": "20",
+            "Value": "100",
             "Duration": 0
         },
         {
@@ -1924,6 +1924,12 @@
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "CpuMinFreq",
+            "Value": "0:1804800 1:1804800 2:1804800 3:1804800 4:2400000 5:2400000 6:2400000 7:2400000",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GpuMinFreq",
             "Value": "816000000",
             "Duration": 0
@@ -2503,10 +2509,10 @@
             "SamplingWindow_I": 0,
             "SamplingWindow_D": 1,
             "UclampMin_On": true,
-            "UclampMin_Init": 128,
+            "UclampMin_Init": 256,
             "UclampMin_LoadUp": 512,
-            "UclampMin_LoadReset": 128,
-            "UclampMin_High": 512,
+            "UclampMin_LoadReset": 256,
+            "UclampMin_High": 768,
             "UclampMin_Low": 0,
             "ReportingRateLimitNs": 8333333,
             "TargetTimeFactor": 1.0,
@@ -2517,8 +2523,14 @@
             "HBoostOffMaxAvgDurRatio": 1.6,
             "HBoostSevereJankPidPu": 0.5,
             "HBoostSevereJankThreshold": 8,
-            "HBoostUclampMinCeilingRange": [640, 1024],
-            "HBoostUclampMinFloorRange": [128, 384],
+            "HBoostUclampMinCeilingRange": [
+                640,
+                1024
+            ],
+            "HBoostUclampMinFloorRange": [
+                128,
+                384
+            ],
             "JankCheckTimeFactor": 1.05,
             "LowFrameRateThreshold": 24,
             "MaxRecordsNum": 45
@@ -2552,8 +2564,14 @@
             "HBoostOffMaxAvgDurRatio": 1.5,
             "HBoostSevereJankPidPu": 0.5,
             "HBoostSevereJankThreshold": 6,
-            "HBoostUclampMinCeilingRange": [768, 1024],
-            "HBoostUclampMinFloorRange": [256, 448],
+            "HBoostUclampMinCeilingRange": [
+                768,
+                1024
+            ],
+            "HBoostUclampMinFloorRange": [
+                256,
+                448
+            ],
             "JankCheckTimeFactor": 1.05,
             "LowFrameRateThreshold": 24,
             "MaxRecordsNum": 45
@@ -2587,8 +2605,14 @@
             "HBoostOffMaxAvgDurRatio": 1.6,
             "HBoostSevereJankPidPu": 0.5,
             "HBoostSevereJankThreshold": 10,
-            "HBoostUclampMinCeilingRange": [640, 1024],
-            "HBoostUclampMinFloorRange": [205, 384],
+            "HBoostUclampMinCeilingRange": [
+                640,
+                1024
+            ],
+            "HBoostUclampMinFloorRange": [
+                205,
+                384
+            ],
             "JankCheckTimeFactor": 1.1,
             "LowFrameRateThreshold": 20,
             "MaxRecordsNum": 45
