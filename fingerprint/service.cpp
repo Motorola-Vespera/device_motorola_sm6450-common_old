@@ -11,6 +11,8 @@
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
 
+#include <string>
+
 using aidl::android::hardware::biometrics::fingerprint::Fingerprint;
 using aidl::android::hardware::biometrics::fingerprint::IFingerprint;
 

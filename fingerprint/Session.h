@@ -7,6 +7,9 @@
 
 #include <aidl/android/hardware/biometrics/fingerprint/BnSession.h>
 
+#include <memory>
+#include <vector>
+
 #include "PanelController.h"
 #include "SessionCallback.h"
 

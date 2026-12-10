@@ -7,6 +7,9 @@
 
 #include <aidl/android/hardware/biometrics/fingerprint/BnFingerprint.h>
 
+#include <memory>
+#include <vector>
+
 #include "PanelController.h"
 
 namespace aidl::android::hardware::biometrics::fingerprint {
