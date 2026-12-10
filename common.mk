@@ -311,7 +311,6 @@ PRODUCT_PACKAGES += \
     DeviceAsWebcamResCommon \
     FrameworksOverlay \
     LineageApertureAppOverlay \
-    LineageSdkOverlay \
     SettingsResCommon \
     SystemUIOverlay \
     TelephonyOverlay \
