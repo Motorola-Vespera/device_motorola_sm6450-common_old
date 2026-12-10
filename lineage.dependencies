@@ -19,5 +19,5 @@
     "remote": "Motorola-Vespera",
     "repository": "android_hardware_dolby",
     "target_path": "hardware/dolby"
-  },
+  }
 ]
