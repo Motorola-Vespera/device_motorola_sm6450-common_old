@@ -163,3 +163,15 @@ on early-boot && property:persist.vendor.pcie.boot_option=*
     write /sys/bus/platform/devices/1c00000.qcom,pcie/debug/boot_option ${persist.vendor.pcie.boot_option}
     write /sys/bus/platform/devices/1c08000.qcom,pcie/debug/boot_option ${persist.vendor.pcie.boot_option}
 
+on property:sys.boot_completed=1
+    write /sys/block/sda/queue/scheduler none
+    write /sys/block/sdb/queue/scheduler none
+    write /sys/block/sdc/queue/scheduler none
+    write /sys/block/sdd/queue/scheduler none
+    write /sys/block/sde/queue/scheduler none
+    write /sys/block/sdf/queue/scheduler none
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sde/queue/read_ahead_kb 128
+    write /proc/sys/walt/sched_min_task_util_for_uclamp 0
+    write /proc/sys/walt/sched_min_task_util_for_boost 0
+    write /proc/sys/walt/sched_min_task_util_for_colocation 0
