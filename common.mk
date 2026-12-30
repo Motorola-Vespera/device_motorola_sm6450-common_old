@@ -248,7 +248,6 @@ PRODUCT_COPY_FILES += \
 # Keymint
 PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore_V3.xml
-
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
@@ -308,14 +307,14 @@ PRODUCT_COPY_FILES += \
 # Overlay
 PRODUCT_PACKAGES += \
     DeviceAsWebcamResCommon \
-    FrameworksResCommon \
-    FrameworksResTarget \
-    LineageApertureAppCommon \
-    LineageSdkCommon \
-    SettingsProviderResCommon \
-    SystemUIResCommon \
-    TelephonyResCommon \
-    WifiResCommon
+    FrameworksOverlay \
+    LineageApertureAppOverlay \
+    LineageSdkOverlay \
+    SettingsResCommon \
+    SystemUIOverlay \
+    TelephonyOverlay \
+    TelephonyProductOverlay \
+    WifiOverlay
 
 ifeq ($(findstring adrastea,$(TARGET_WIFI_VARIANTS)),)
 PRODUCT_PACKAGES += \
@@ -347,11 +346,15 @@ PRODUCT_COPY_FILES += \
 # Power
 PRODUCT_PACKAGES += \
    android.hardware.power-service.lineage-libperfmgr \
-    libqti-perfd-client
+   libqti-perfd-client
 
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/power/config/parrot/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.powerhal.interaction.min=200 \
+    vendor.powerhal.interaction.max=800 \
+    vendor.powerhal.interaction.offset=100
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \

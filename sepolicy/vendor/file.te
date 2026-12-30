@@ -1,0 +1,2 @@
+# WALT procfs
+type vendor_proc_walt, fs_type, proc_type;

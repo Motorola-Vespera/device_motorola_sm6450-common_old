@@ -402,8 +402,9 @@ on property:sys.boot_completed=1
     write /sys/bus/platform/devices/1d84000.ufshc/auto_hibern8 5000
     write /sys/bus/platform/devices/1d84000.ufshc/clkgate_enable 1
     #Reset read ahead for dm-0 and dm-1 to 512kb
-    write /sys/block/dm-0/queue/read_ahead_kb 512
-    write /sys/block/dm-1/queue/read_ahead_kb 512
+    write /sys/block/dm-0/queue/read_ahead_kb 128
+    write /sys/block/dm-1/queue/read_ahead_kb 128
+    write /sys/block/dm-2/queue/read_ahead_kb 128
     #WDSP FW boot sysfs node used by STHAL
     chown media audio /sys/kernel/wdsp0/boot
     chown media audio /sys/kernel/wcd_cpe0/fw_name
@@ -471,6 +472,23 @@ service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
 
 on property:sys.boot_completed=1
     start qcom-post-boot
+
+on property:vendor.post_boot.parsed=1
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 128
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/system-background/cpus 0-3
+    write /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres 40
+    write /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres 20
+    write /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms 200
+    write /proc/sys/walt/input_boost/input_boost_freq "1324800 0 0 0 1190400 0 0 0"
+    write /proc/sys/walt/input_boost/input_boost_ms 120
+    # Restore PowerHAL group writes after post-boot tuning.
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
+    chmod 0660 /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+    chmod 0660 /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
+    setprop vendor.powerhal.init 1
 
 on property:ro.vendor.ril.mbn_copy_completed=1
     write /data/vendor/radio/copy_complete 1

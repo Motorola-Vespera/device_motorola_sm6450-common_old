@@ -1,0 +1,16 @@
+typeattribute hal_power_default mlstrustedsubject;
+
+# PowerHAL libperfmgr access to QTI sysfs/procfs nodes
+rw_dir_file(hal_power_default, vendor_proc_walt)
+rw_dir_file(hal_power_default, vendor_sysfs_devfreq)
+rw_dir_file(hal_power_default, vendor_sysfs_kgsl)
+rw_dir_file(hal_power_default, vendor_sysfs_msm_perf)
+
+# ADPF scheduling access
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default {
+    appdomain
+    hal_graphics_composer_default
+    surfaceflinger
+    system_server
+}:process { getsched setsched };

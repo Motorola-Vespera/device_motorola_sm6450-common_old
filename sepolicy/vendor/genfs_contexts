@@ -3,3 +3,6 @@ genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform
 
 # Wakeup
 genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink_log/soc:qcom,pmic_glink_log:qcom,bm_adsp_ulog/wakeup u:object_r:sysfs_wakeup:s0
+
+# WALT
+genfscon proc /sys/walt u:object_r:vendor_proc_walt:s0
